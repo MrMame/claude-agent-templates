@@ -1,0 +1,2 @@
+# node_modules/ und Einträge aus .gitignore ignoriert Prettier von selbst.
+package-lock.json

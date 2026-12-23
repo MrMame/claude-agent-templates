@@ -1,8 +1,8 @@
 ## Projekt-Logs
 
-- Claudes eigene Logs liegen außerhalb des Projekts unter `~/.claude/logs/<Projektordner>/`
-  (hier `~/.claude/logs/VirtuaBoard/activity.log`) und enthalten lokale Rohdaten des Hooks
-  `log-activity`.
+- Claudes eigene Logs liegen außerhalb des Projekts unter
+  `~/.claude/logs/<Projektordner>/activity.log` (`<Projektordner>` = Name des Projektordners)
+  und enthalten lokale Rohdaten des Hooks `log-activity`.
 
 ## Skripte
 
@@ -28,4 +28,7 @@
 - `npm run lint` nach jeder Änderung an `.js`/`.mjs`-Dateien. ESLint erzwingt dabei auch
   die JavaScript-Stilregeln (`func-style`, `no-inner-declarations`); `npm run lint:fix`
   behebt automatisch korrigierbare Fehler.
+- `npm run format:check` vor einem Commit; der Prettier-Hook formatiert nur Dateien, die
+  Claude ändert. `npm run format` formatiert alle Dateien.
 - `npm run test:hooks` nach jeder Änderung unter `.claude/hooks/`.
+- `npm run test:setup` nach jeder Änderung unter `.claude/scripts/`.

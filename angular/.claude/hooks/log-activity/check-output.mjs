@@ -2,10 +2,10 @@
 // ./log-activity.mjs, wenn ein Befehl trotz Fehlern mit Exit-Code 0 endet (z. B. über
 // eine Pipe).
 export const CHECK_COMMANDS = [
-  ['test', /npm run test|ng test|vitest/],
-  ['lint', /npm run lint|ng lint|eslint/],
-  ['build', /npm run build|ng build/],
-  ['e2e', /npm run e2e|playwright/],
+  ["test", /npm run test|ng test|vitest/],
+  ["lint", /npm run lint|ng lint|eslint/],
+  ["build", /npm run build|ng build/],
+  ["e2e", /npm run e2e|playwright/],
 ];
 
 const FAILURE_MARKERS = [
@@ -28,18 +28,17 @@ export function checkKind(command) {
   return CHECK_COMMANDS.find(([, pattern]) => pattern.test(command))?.[0];
 }
 
-
 export function outputText(toolResponse) {
   const text =
-    typeof toolResponse === 'string'
+    typeof toolResponse === "string"
       ? toolResponse
-      : [toolResponse?.stdout, toolResponse?.stderr].filter(Boolean).join('\n');
-  return text.replace(ANSI_COLOR, '');
+      : [toolResponse?.stdout, toolResponse?.stderr].filter(Boolean).join("\n");
+  return text.replace(ANSI_COLOR, "");
 }
 
 export function isFailedCheck(command, output) {
   return (
-    checkKind(String(command ?? '')) !== undefined &&
+    checkKind(String(command ?? "")) !== undefined &&
     FAILURE_MARKERS.some((marker) => marker.test(output))
   );
 }
