@@ -31,4 +31,3 @@
 - `npm run format:check` vor einem Commit; der Prettier-Hook formatiert nur Dateien, die
   Claude ändert. `npm run format` formatiert alle Dateien.
 - `npm run test:hooks` nach jeder Änderung unter `.claude/hooks/`.
-- `npm run test:setup` nach jeder Änderung unter `.claude/scripts/`.
